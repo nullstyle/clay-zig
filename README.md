@@ -1,5 +1,7 @@
 # clay-zig
 
+**WARNING: This is heavily vibe-coded, and meant just for me.  use at your own risk.  with luck it will mature into a trustable library**
+
 Idiomatic Zig wrapper for [Clay](https://github.com/nicbarker/clay), a high-performance 2D UI layout library written in C.
 
 **clay-zig** provides a safe, ergonomic Zig API over Clay v0.14 while preserving Clay's intended usage model: arena-based memory, per-frame layout lifecycle, and multi-instance context support.
