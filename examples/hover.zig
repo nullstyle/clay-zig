@@ -6,7 +6,7 @@
 /// Build & run:
 ///   zig build run-hover
 const std = @import("std");
-const zclay = @import("zclay");
+const zclay = @import("clay_zig");
 const c = zclay.c;
 
 fn dummyMeasure(text_bytes: []const u8, config: *const c.Clay_TextElementConfig, _: void) c.Clay_Dimensions {

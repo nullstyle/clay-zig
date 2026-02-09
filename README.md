@@ -1,12 +1,12 @@
-# zclay
+# clay-zig
 
 Idiomatic Zig wrapper for [Clay](https://github.com/nicbarker/clay), a high-performance 2D UI layout library written in C.
 
-**zclay** provides a safe, ergonomic Zig API over Clay v0.14 while preserving Clay's intended usage model: arena-based memory, per-frame layout lifecycle, and multi-instance context support.
+**clay-zig** provides a safe, ergonomic Zig API over Clay v0.14 while preserving Clay's intended usage model: arena-based memory, per-frame layout lifecycle, and multi-instance context support.
 
 ## Compatibility
 
-- **Clay version**: zclay 0.1.x wraps Clay v0.14
+- **Clay version**: clay-zig 0.1.x wraps Clay v0.14
 - **Zig version**: Requires Zig 0.15.2 or later
 - (Optional) [mise](https://mise.jdx.dev/) and [just](https://just.systems/) for development workflow
 
@@ -22,25 +22,25 @@ Idiomatic Zig wrapper for [Clay](https://github.com/nicbarker/clay), a high-perf
 
 ## Quick Start
 
-### 1. Add zclay as a dependency
+### 1. Add clay-zig as a dependency
 
 ```sh
-zig fetch --save https://github.com/nullstyle/zclay/archive/refs/tags/v0.1.0.tar.gz
+zig fetch --save https://github.com/nullstyle/clay-zig/archive/refs/tags/v0.1.0.tar.gz
 ```
 
 ### 2. Wire up in your `build.zig`
 
 ```zig
-const zclay_dep = b.dependency("zclay", .{
+const clay_zig_dep = b.dependency("clay_zig", .{
     .target = target,
     .optimize = optimize,
 });
 
-exe.root_module.addImport("zclay", zclay_dep.module("zclay"));
+exe.root_module.addImport("clay_zig", clay_zig_dep.module("clay_zig"));
 
-// Note: linkLibrary may be automatic if the zclay module already links the
+// Note: linkLibrary may be automatic if the clay_zig module already links the
 // clay C library internally. If you encounter linker errors, add this line:
-// exe.root_module.linkLibrary(zclay_dep.artifact("clay"));
+// exe.root_module.linkLibrary(clay_zig_dep.artifact("clay"));
 ```
 
 ### 3. Use in your code
@@ -49,7 +49,7 @@ The following is a complete, self-contained example (modeled after `examples/hel
 
 ```zig
 const std = @import("std");
-const zclay = @import("zclay");
+const zclay = @import("clay_zig");
 
 /// A minimal text measurement function. In a real application you would
 /// call into your font/rendering backend here.
@@ -101,7 +101,7 @@ pub fn main() !void {
         });
         defer root.close();
 
-        zclay.text("Hello from zclay!", .{
+        zclay.text("Hello from clay-zig!", .{
             .fontSize = 24,
             .textColor = zclay.Color.rgb(0, 0, 0),
         });
@@ -159,7 +159,7 @@ if (zclay.openElement(.{ .id = zclay.Id.from("Panel"), ... })) {
 
 ## Config Helpers
 
-zclay provides Zig-native replacements for Clay's C macros:
+clay-zig provides Zig-native replacements for Clay's C macros:
 
 | C Macro | zclay Equivalent |
 |---|---|
@@ -179,10 +179,9 @@ zclay provides Zig-native replacements for Clay's C macros:
 
 | Option | Description |
 |---|---|
-| `-Dclay_wasm=true` | Define `CLAY_WASM` for WebAssembly targets |
+| `-Dclay_wasm=true` | Define `CLAY_WASM` for WebAssembly targets (auto-detected) |
 | `-Dclay_disable_culling=true` | Define `CLAY_DISABLE_CULLING` |
-| `-Dclay_dll=true` | Define `CLAY_DLL` for shared library builds |
-| `-Dclay_disable_simd=true` | Define `CLAY_DISABLE_SIMD` |
+| `-Dclay_disable_simd=true` | Define `CLAY_DISABLE_SIMD` (auto-detected for non-x86) |
 
 ## Raw C Access
 

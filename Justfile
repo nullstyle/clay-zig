@@ -1,4 +1,4 @@
-# zclay — Justfile for common development tasks
+# clay-zig — Justfile for common development tasks
 
 # Default recipe: build the library
 default: build

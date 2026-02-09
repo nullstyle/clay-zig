@@ -84,7 +84,7 @@ pub fn build(b: *std.Build) void {
     const clay_c_mod = translate_c.createModule();
 
     // 3) Zig wrapper module (public, exposed to dependents)
-    const zclay_mod = b.addModule("zclay", .{
+    const zclay_mod = b.addModule("clay_zig", .{
         .root_source_file = b.path("src/zclay.zig"),
         .target = target,
         .optimize = optimize,
@@ -105,7 +105,7 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
         });
-        example_mod.addImport("zclay", zclay_mod);
+        example_mod.addImport("clay_zig", zclay_mod);
         example_mod.linkLibrary(clay_lib);
 
         const example_exe = b.addExecutable(.{
@@ -125,7 +125,7 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
         });
-        render_dispatch_mod.addImport("zclay", zclay_mod);
+        render_dispatch_mod.addImport("clay_zig", zclay_mod);
         render_dispatch_mod.linkLibrary(clay_lib);
 
         const render_dispatch_exe = b.addExecutable(.{
@@ -145,7 +145,7 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
         });
-        hover_mod.addImport("zclay", zclay_mod);
+        hover_mod.addImport("clay_zig", zclay_mod);
         hover_mod.linkLibrary(clay_lib);
 
         const hover_exe = b.addExecutable(.{
@@ -174,6 +174,6 @@ pub fn build(b: *std.Build) void {
     });
 
     const run_tests = b.addRunArtifact(tests);
-    const test_step = b.step("test", "Run zclay unit tests");
+    const test_step = b.step("test", "Run clay_zig unit tests");
     test_step.dependOn(&run_tests.step);
 }

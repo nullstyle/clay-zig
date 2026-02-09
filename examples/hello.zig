@@ -6,7 +6,7 @@
 /// Build & run:
 ///   zig build run-example
 const std = @import("std");
-const zclay = @import("zclay");
+const zclay = @import("clay_zig");
 
 fn dummyMeasure(text_bytes: []const u8, config: *const zclay.c.Clay_TextElementConfig, _: void) zclay.c.Clay_Dimensions {
     // Approximate: 8px per character width, fontSize for height

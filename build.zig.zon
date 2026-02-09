@@ -1,7 +1,7 @@
 .{
-    .name = .zclay,
+    .name = .clay_zig,
     .version = "0.1.0",
-    .fingerprint = 0x4821f6a4eaec6eef,
+    .fingerprint = 0xeddbd6865f241ceb,
     .minimum_zig_version = "0.15.2",
     .dependencies = .{
         .clay = .{

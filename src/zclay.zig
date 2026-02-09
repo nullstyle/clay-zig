@@ -1,9 +1,9 @@
-/// zclay — Idiomatic Zig wrapper for Clay, a high-performance 2D UI layout library.
+/// clay-zig — Idiomatic Zig wrapper for Clay, a high-performance 2D UI layout library.
 ///
 /// This module is the single public entry point. Consumer code should:
 ///
 /// ```zig
-/// const zclay = @import("zclay");
+/// const zclay = @import("clay_zig");
 /// ```
 ///
 /// ## Quick start
