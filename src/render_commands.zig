@@ -14,7 +14,7 @@ const c = @import("clay_c");
 /// ```
 pub fn slice(rca: c.Clay_RenderCommandArray) []const c.Clay_RenderCommand {
     if (rca.length <= 0 or rca.internalArray == null) return &.{};
-    const ptr: [*]const c.Clay_RenderCommand = @ptrCast(rca.internalArray);
+    const ptr: [*]const c.Clay_RenderCommand = @ptrCast(@alignCast(rca.internalArray));
     return ptr[0..@intCast(rca.length)];
 }
 

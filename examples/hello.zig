@@ -17,8 +17,13 @@ fn dummyMeasure(text_bytes: []const u8, config: *const zclay.c.Clay_TextElementC
     };
 }
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     const allocator = std.heap.page_allocator;
+    const io = init.io;
+    var stdout_buffer: [4096]u8 = undefined;
+    var stdout_fw: std.Io.File.Writer = .init(.stdout(), io, &stdout_buffer);
+    const stdout = &stdout_fw.interface;
+    defer stdout.flush() catch {};
 
     // 1. Create a context
     var ctx = try zclay.Context.init(allocator, 800, 600);
@@ -63,7 +68,6 @@ pub fn main() !void {
     const rca = zclay.endLayout();
     const cmds = zclay.renderCommands(rca);
 
-    const stdout = std.fs.File.stdout().deprecatedWriter();
     try stdout.print("Render commands: {d}\n", .{cmds.len});
     for (cmds, 0..) |cmd, i| {
         try stdout.print("  [{d}] type={d} bounds=({d:.0}, {d:.0}, {d:.0}, {d:.0})\n", .{

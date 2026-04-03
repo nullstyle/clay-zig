@@ -20,8 +20,7 @@ fn dummyMeasure(text_bytes: []const u8, config: *const c.Clay_TextElementConfig,
 /// Hover callback — prints when an element is hovered.
 fn onHoverCallback(element_id: c.Clay_ElementId, pointer_data: c.Clay_PointerData, _: void) void {
     _ = pointer_data;
-    const stdout = std.fs.File.stdout().deprecatedWriter();
-    stdout.print("    onHover callback fired for element id={d}\n", .{element_id.id}) catch {};
+    std.debug.print("    onHover callback fired for element id={d}\n", .{element_id.id});
 }
 
 /// Button labels for our simulated UI.
@@ -31,9 +30,13 @@ const button_labels = [_][:0]const u8{
     "Button C",
 };
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     const allocator = std.heap.page_allocator;
-    const stdout = std.fs.File.stdout().deprecatedWriter();
+    const io = init.io;
+    var stdout_buffer: [4096]u8 = undefined;
+    var stdout_fw: std.Io.File.Writer = .init(.stdout(), io, &stdout_buffer);
+    const stdout = &stdout_fw.interface;
+    defer stdout.flush() catch {};
 
     // 1. Initialize a Clay context
     var ctx = try zclay.Context.initWithAllocator(

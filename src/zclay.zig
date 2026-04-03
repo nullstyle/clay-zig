@@ -110,12 +110,16 @@ pub fn updateScrollContainers(enable_drag: bool, scroll_delta: c.Clay_Vector2, d
 }
 
 /// Begin a new layout frame.
+///
+/// Asserts that a context is current — call `ctx.makeCurrent()` first.
 pub fn beginLayout() void {
     std.debug.assert(c.Clay_GetCurrentContext() != null);
     c.Clay_BeginLayout();
 }
 
 /// End the current layout frame and return the render command array.
+///
+/// Asserts that a context is current — call `ctx.makeCurrent()` first.
 pub fn endLayout() c.Clay_RenderCommandArray {
     std.debug.assert(c.Clay_GetCurrentContext() != null);
     return c.Clay_EndLayout();
@@ -132,6 +136,8 @@ pub fn hovered() bool {
 // ── Shared trampoline utilities ──────────────────────────────────────
 
 /// Convert a Zig UserData value to a raw isize for passing through C callbacks.
+/// Pointers are round-tripped via @bitCast to preserve bit patterns across
+/// the usize/isize boundary; @intCast would add invalid runtime checks.
 fn userDataToIsize(comptime UserData: type, user_data: UserData) isize {
     if (@sizeOf(UserData) == 0) return 0;
     if (comptime @typeInfo(UserData) == .pointer)
@@ -254,7 +260,7 @@ pub fn setMeasureTextFunction(
             config: [*c]c.Clay_TextElementConfig,
             raw_user_data: ?*anyopaque,
         ) callconv(.c) c.Clay_Dimensions {
-            const len: usize = if (text_slice.length > 0) @intCast(text_slice.length) else 0;
+            const len: usize = std.math.cast(usize, text_slice.length) orelse 0;
             const bytes: []const u8 = if (text_slice.chars) |chars|
                 chars[0..len]
             else

@@ -18,8 +18,13 @@ fn dummyMeasure(text_bytes: []const u8, config: *const c.Clay_TextElementConfig,
     };
 }
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     const allocator = std.heap.page_allocator;
+    const io = init.io;
+    var stdout_buffer: [4096]u8 = undefined;
+    var stdout_fw: std.Io.File.Writer = .init(.stdout(), io, &stdout_buffer);
+    const stdout = &stdout_fw.interface;
+    defer stdout.flush() catch {};
 
     // 1. Initialize a Clay context
     var ctx = try zclay.Context.initWithAllocator(
@@ -123,8 +128,6 @@ pub fn main() !void {
     // 5. End layout and get render commands
     const rca = zclay.endLayout();
     const cmds = zclay.renderCommands(rca);
-
-    const stdout = std.fs.File.stdout().deprecatedWriter();
 
     try stdout.print("=== Render Command Dispatch ===\n", .{});
     try stdout.print("Total commands: {d}\n\n", .{cmds.len});

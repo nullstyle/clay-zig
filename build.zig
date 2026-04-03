@@ -96,68 +96,13 @@ pub fn build(b: *std.Build) void {
 
     // 4) Example executable (guarded: examples/ may not exist when consumed as a dependency)
     const examples_exist: bool = blk: {
-        b.build_root.handle.access("examples/hello.zig", .{}) catch break :blk false;
+        b.build_root.handle.access(b.graph.io, "examples/hello.zig", .{}) catch break :blk false;
         break :blk true;
     };
     if (examples_exist) {
-        const example_mod = b.createModule(.{
-            .root_source_file = b.path("examples/hello.zig"),
-            .target = target,
-            .optimize = optimize,
-        });
-        example_mod.addImport("clay_zig", zclay_mod);
-        example_mod.linkLibrary(clay_lib);
-
-        const example_exe = b.addExecutable(.{
-            .name = "hello",
-            .root_module = example_mod,
-        });
-
-        b.installArtifact(example_exe);
-
-        const run_example = b.addRunArtifact(example_exe);
-        const example_step = b.step("run-example", "Run the hello example");
-        example_step.dependOn(&run_example.step);
-
-        // Render dispatch example
-        const render_dispatch_mod = b.createModule(.{
-            .root_source_file = b.path("examples/render_dispatch.zig"),
-            .target = target,
-            .optimize = optimize,
-        });
-        render_dispatch_mod.addImport("clay_zig", zclay_mod);
-        render_dispatch_mod.linkLibrary(clay_lib);
-
-        const render_dispatch_exe = b.addExecutable(.{
-            .name = "render_dispatch",
-            .root_module = render_dispatch_mod,
-        });
-
-        b.installArtifact(render_dispatch_exe);
-
-        const run_render_dispatch = b.addRunArtifact(render_dispatch_exe);
-        const render_dispatch_step = b.step("run-render-dispatch", "Run the render dispatch example");
-        render_dispatch_step.dependOn(&run_render_dispatch.step);
-
-        // Hover example
-        const hover_mod = b.createModule(.{
-            .root_source_file = b.path("examples/hover.zig"),
-            .target = target,
-            .optimize = optimize,
-        });
-        hover_mod.addImport("clay_zig", zclay_mod);
-        hover_mod.linkLibrary(clay_lib);
-
-        const hover_exe = b.addExecutable(.{
-            .name = "hover",
-            .root_module = hover_mod,
-        });
-
-        b.installArtifact(hover_exe);
-
-        const run_hover = b.addRunArtifact(hover_exe);
-        const hover_step = b.step("run-hover", "Run the hover example");
-        hover_step.dependOn(&run_hover.step);
+        addExample(b, "hello", "examples/hello.zig", "run-example", "Run the hello example", zclay_mod, clay_lib, target, optimize);
+        addExample(b, "render_dispatch", "examples/render_dispatch.zig", "run-render-dispatch", "Run the render dispatch example", zclay_mod, clay_lib, target, optimize);
+        addExample(b, "hover", "examples/hover.zig", "run-hover", "Run the hover example", zclay_mod, clay_lib, target, optimize);
     }
 
     // 5) Tests
@@ -176,4 +121,31 @@ pub fn build(b: *std.Build) void {
     const run_tests = b.addRunArtifact(tests);
     const test_step = b.step("test", "Run clay_zig unit tests");
     test_step.dependOn(&run_tests.step);
+}
+
+fn addExample(
+    b: *std.Build,
+    name: []const u8,
+    src: []const u8,
+    run_step_name: []const u8,
+    run_step_desc: []const u8,
+    zclay_mod: *std.Build.Module,
+    clay_lib: *std.Build.Step.Compile,
+    target: std.Build.ResolvedTarget,
+    optimize: std.builtin.OptimizeMode,
+) void {
+    const mod = b.createModule(.{
+        .root_source_file = b.path(src),
+        .target = target,
+        .optimize = optimize,
+    });
+    mod.addImport("clay_zig", zclay_mod);
+    mod.linkLibrary(clay_lib);
+
+    const exe = b.addExecutable(.{ .name = name, .root_module = mod });
+    b.installArtifact(exe);
+
+    const run = b.addRunArtifact(exe);
+    const step = b.step(run_step_name, run_step_desc);
+    step.dependOn(&run.step);
 }

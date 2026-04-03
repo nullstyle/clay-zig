@@ -4,7 +4,7 @@
 ///
 /// **A) Scope guard + defer (recommended)**:
 /// ```zig
-/// var s = zclay.open(.{ .id = zclay.Id.ID("Outer"), .layout = .{ .padding = zclay.Padding.all(16) } });
+/// var s = zclay.open(.{ .id = zclay.Id.from("Outer"), .layout = .{ .padding = zclay.Padding.all(16) } });
 /// defer s.close();
 /// zclay.text("Hello", .{ .fontSize = 20 });
 /// ```
@@ -39,7 +39,7 @@ pub const ElementScope = struct {
 ///
 /// **Usage** (recommended pattern):
 /// ```zig
-/// var s = zclay.open(.{ .id = zclay.Id.ID("Box"), .layout = .{ ... } });
+/// var s = zclay.open(.{ .id = zclay.Id.from("Box"), .layout = .{ ... } });
 /// defer s.close();
 /// // declare children here
 /// ```

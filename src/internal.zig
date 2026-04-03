@@ -53,6 +53,9 @@ pub inline fn openTextElement(text: c.Clay_String, config: *c.Clay_TextElementCo
 
 /// Stores a text element config in Clay's arena and returns a pointer
 /// that is valid for the current frame.
+///
+/// Panics if the Clay arena is exhausted. Size the arena appropriately
+/// via `InitOptions.max_element_count` to prevent this.
 pub inline fn storeTextElementConfig(config: c.Clay_TextElementConfig) *c.Clay_TextElementConfig {
     return c.Clay__StoreTextElementConfig(config) orelse
         @panic("Clay arena exhausted: cannot store text config");

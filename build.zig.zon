@@ -2,7 +2,7 @@
     .name = .clay_zig,
     .version = "0.1.0",
     .fingerprint = 0xeddbd6865f241ceb,
-    .minimum_zig_version = "0.15.2",
+    .minimum_zig_version = "0.16.0-dev.3066+da78940dd",
     .dependencies = .{
         .clay = .{
             .url = "https://github.com/nicbarker/clay/archive/refs/tags/v0.14.tar.gz",

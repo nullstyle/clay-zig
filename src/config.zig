@@ -189,6 +189,9 @@ pub fn string(comptime s: [:0]const u8) c.Clay_String {
 }
 
 /// Create a `Clay_String` from a runtime Zig slice.
+///
+/// The length is truncated to `i32` range; UI text strings are
+/// assumed to be well under 2 GiB.
 pub fn stringFromSlice(s: []const u8) c.Clay_String {
     return .{
         .isStaticallyAllocated = false,
